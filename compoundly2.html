@@ -57,7 +57,7 @@
 <div class="field"><label for="principal">Initial investment</label><div class="input-wrap"><span class="unit currency-mark" aria-hidden="true">$</span><input id="principal" value="10,000" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="validation"></div></div>
 <div class="field"><label for="monthly">Monthly contribution</label><div class="input-wrap"><span class="unit currency-mark" aria-hidden="true">$</span><input id="monthly" value="250" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="validation"></div></div>
 <div class="field range-field"><div class="labelrow"><label for="rate">Annual interest rate</label><div class="inline-input"><input id="rate" value="6" type="text" inputmode="decimal" autocomplete="off" aria-describedby="validation"><span class="unit">%</span></div></div><input class="range" id="rateRange" type="range" min="0" max="20" step=".01" value="6" aria-label="Annual interest rate in percent"><div class="range-labels" aria-hidden="true"><span>0%</span><span>20%</span></div></div>
-<div class="field range-field"><div class="labelrow"><label for="years">Investment period</label><div class="inline-input"><input id="years" value="20" type="text" inputmode="numeric" autocomplete="off" aria-describedby="validation"><span class="unit">yrs</span></div></div><input class="range" id="yearsRange" type="range" min="1" max="50" step="1" value="20" aria-label="Investment period in years"><div class="range-labels" aria-hidden="true"><span>1 year</span><span>50 years</span></div></div>
+<div class="field range-field"><div class="labelrow"><label for="years">Investment period</label><div class="inline-input"><input id="years" value="20" type="text" inputmode="numeric" autocomplete="off" aria-describedby="validation"><span class="unit">yrs</span></div></div><input class="range" id="yearsRange" type="range" min="1" max="101" step="1" value="20" aria-label="Investment period in years"><div class="range-labels" aria-hidden="true"><span>1 year</span><span>101 years</span></div></div>
 <div class="field"><label for="frequency">Compounding frequency</label><div class="frequency"><select id="frequency"><option value="365">Daily</option><option value="12" selected>Monthly</option><option value="4">Quarterly</option><option value="2">Semiannually</option><option value="1">Annually</option></select><svg class="icon" aria-hidden="true"><use href="#chev"/></svg></div></div></div>
 <p class="validation" id="validation" hidden role="status"></p></form></section>
 <section class="card results" aria-labelledby="balanceTitle"><div class="balance-block"><div class="summary-head"><h2 id="balanceTitle" style="font:inherit">Projected balance</h2><span class="year-pill"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span id="afterYears">After 20 years</span></span></div><div class="balance" id="balance">&mdash;</div>
@@ -98,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
     principal: [0, 1e9, "Enter an initial investment from 0 to 1,000,000,000, with up to two decimal places."],
     monthly: [0, 1e9, "Enter a monthly contribution from 0 to 1,000,000,000, with up to two decimal places."],
     rate: [0, 20, "Enter an annual rate from 0% to 20%, with up to two decimal places."],
-    years: [1, 50, "Enter a whole number of years from 1 to 50."]
+    years: [1, 101, "Enter a whole number of years from 1 to 101."]
   };
   let series = [];
   let chartView = true;
